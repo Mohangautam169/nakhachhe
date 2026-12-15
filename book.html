@@ -82,14 +82,18 @@
 </main>
 
 <div id="done" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="box">
-  <h2 id="dT">Almost done</h2>
-  <p id="dP">Send these details to Nakha: Chhe on <b style="color:var(--ink)">0426 545 009</b> to complete your booking request.</p>
-  <pre id="sum"></pre>
-  <div class="dacts">
-    <a class="btn wa" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a>
-    <a class="btn red" id="sms">Send by SMS</a>
-    <button type="button" class="btn ghost" id="copy">Copy details</button>
-    <button type="button" class="btn ghost" id="close">Close</button>
+  <div class="tick" id="tick" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h2 id="dT">Sending…</h2>
+  <p id="dP">Sending your booking request to Nakha: Chhe…</p>
+  <a class="btn red" id="home" href="index.html" style="width:100%;margin-top:20px" hidden>Back to home</a>
+  <div id="fail" hidden>
+    <pre id="sum"></pre>
+    <div class="dacts">
+      <a class="btn wa" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a>
+      <a class="btn red" id="sms">Send by SMS</a>
+      <button type="button" class="btn ghost" id="copy">Copy details</button>
+      <button type="button" class="btn ghost" id="close">Close</button>
+    </div>
   </div>
 </div></div>
 

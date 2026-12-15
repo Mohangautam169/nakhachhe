@@ -134,18 +134,23 @@ if(f){
     $('sum').textContent=text;
     $('wa').href='https://wa.me/61426545009?text='+encodeURIComponent(text);
     $('sms').href='sms:'+PHONE+'?&body='+encodeURIComponent(text);
-    $('done').classList.add('on');$('close').focus();
+    $('tick').hidden=true;$('home').hidden=true;$('fail').hidden=true;
+    $('done').classList.add('on');
     const dT=$('dT'),dP=$('dP');
     dT.textContent='Sending…';dP.textContent='Sending your booking request to Nakha: Chhe…';
     const payload={access_key:'47369dd7-a62a-4ec8-bd2a-5a238a720d64',subject:'New booking – '+v('name')+' – '+fmtDate(),from_name:'Nakha: Chhe website',
       name:v('name'),phone:v('phone'),'event date':fmtDate(),'event time':v('time'),location:v('loc'),'adult guests':String(num('adults')),menu:m.name,
       dishes:dishes().join('\n')||'—','kids meals':st.kids==='yes'?String(num('kids')):'No',delivery:st.delivery==='yes'?'Yes ($40)':'No – pick up',
-      'event description':v('desc')||'—',message:text,botcheck:''};
+      'event description':v('desc')||'—',botcheck:''};
     if(v('email'))payload.email=v('email');
     const ctl=new AbortController();setTimeout(()=>ctl.abort(),10000);
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload),signal:ctl.signal})
-     .then(r=>r.json()).then(r=>{if(!r||!r.success)throw 0;dT.textContent='Booking request sent!';dP.innerHTML='Thank you, '+esc(v('name').split(' ')[0])+'. We\'ll get back to you on <b style="color:var(--ink)">'+esc(v('phone'))+'</b> within 12 hours to confirm. For a faster reply, you can also send it to us on WhatsApp.'})
-     .catch(()=>{dT.textContent='Almost done';dP.innerHTML='Send these details to Nakha: Chhe on <b style="color:var(--ink)">0426 545 009</b> to complete your booking request.'});
+     .then(r=>r.json()).then(r=>{if(!r||!r.success)throw 0;
+       $('tick').hidden=false;$('home').hidden=false;
+       dT.textContent='Booking request sent!';
+       dP.innerHTML='Thank you, '+esc(v('name').split(' ')[0])+'. We\'ll get back to you on <b style="color:var(--ink)">'+esc(v('phone'))+'</b> within 12 hours to confirm your booking.';
+       $('home').focus()})
+     .catch(()=>{$('fail').hidden=false;dT.textContent='Almost done';dP.innerHTML='We couldn\'t send your booking automatically. Please send these details to Nakha: Chhe on <b style="color:var(--ink)">0426 545 009</b>.';$('close').focus()});
   });
   const close=()=>$('done').classList.remove('on');
   $('close').addEventListener('click',close);

@@ -303,3 +303,6 @@ footer .copy{border-top:1px solid #2e2829;margin-top:36px;padding-top:20px;font-
  .how h3{font-size:16px;margin-bottom:1px}
  .how p{font-size:14px;line-height:1.45}
 }
+
+#done .tick{width:56px;height:56px;border-radius:50%;background:#1f8f4e;display:grid;place-items:center;margin-bottom:14px}
+#done .tick svg{width:30px;height:30px}
