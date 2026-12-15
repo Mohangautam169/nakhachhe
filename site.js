@@ -148,7 +148,7 @@ if(f){
      .then(r=>r.json()).then(r=>{if(!r||!r.success)throw 0;
        $('tick').hidden=false;$('home').hidden=false;
        dT.textContent='Booking request sent!';
-       dP.innerHTML='Thank you, '+esc(v('name').split(' ')[0])+'. We\'ll get back to you on <b style="color:var(--ink)">'+esc(v('phone'))+'</b> within 12 hours to confirm your booking.';
+       dP.innerHTML='Thank you, '+esc(v('name').split(' ')[0])+'. We\'ll get back to you on <b style="color:var(--ink)">'+esc(v('phone'))+'</b> as soon as possible to confirm your booking.';
        $('home').focus()})
      .catch(()=>{$('fail').hidden=false;dT.textContent='Almost done';dP.innerHTML='We couldn\'t send your booking automatically. Please send these details to Nakha: Chhe on <b style="color:var(--ink)">0426 545 009</b>.';$('close').focus()});
   });
