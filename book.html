@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book your catering – Nakha: Chhe</title>
+<meta name="claude:search" content="Booking page of a Nepali catering website: a three-step form with a progress bar. Step one picks a menu and one dish per course, step two covers the event, guests, kids' meals and delivery, step three takes contact details and shows a review before sending.">
+<meta name="description" content="Nakha: Chhe – House of Festivals. Home-style Nepali and Newari catering in Canberra and Queanbeyan for birthdays, pujas, family gatherings and parties, for more than 4 years. Menus from $20 per person, minimum 15 guests.">
+<meta property="og:title" content="Nakha: Chhe – Nepali catering in Canberra">
+<meta property="og:image" content="p1.webp">
+<link rel="icon" href="logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><img src="logo.webp" alt=""><span>Nakha: Chhe<small>House of Festivals</small></span></a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="links" id="links" aria-label="Main"><a href="index.html">Home</a><a href="index.html#menus">Menus</a><a href="reviews.html">Reviews</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="#contact">Contact</a><a class="btn red" href="book.html" aria-current="page">Book now</a></nav>
+</div></header>
+<main id="main">
+<section class="ptitle"><div class="wrap narrow">
+  <h1>Book your catering</h1>
+  <p>Three quick steps. We'll get back to you within 12 hours to confirm everything.</p>
+</div></section>
+<section class="sec tight"><div class="wrap narrow">
+<ol class="steps" id="steps"><li class="on">1. Menu</li><li>2. Event</li><li>3. Your details</li></ol>
+<form id="f" novalidate>
+
+<div class="card" data-step="1">
+  <h2>Choose your menu</h2>
+  <p class="sub">Pick a menu to see its dishes, then choose one for each course. Kids' meals and delivery come in the next step.</p>
+  <div class="fld" id="menuFld">
+    <label for="menu">Menu</label>
+    <select id="menu"><option value="">Select a menu…</option></select>
+    <div class="err">Please choose a menu.</div>
+  </div>
+  <div id="detail"></div>
+  <div class="nextrow"><button type="button" class="btn red" data-next>Next: event details</button></div>
+</div>
+
+<div class="card" data-step="2" hidden>
+  <h2>Your event</h2>
+  <p class="sub">Please book at least 4–5 days before your event.</p>
+  <div class="grid">
+    <div class="fld"><label for="date">Event date</label><input id="date" type="date"><div class="err">Please choose a date.</div></div>
+    <div class="fld"><label for="time">Event time</label><input id="time" type="text" placeholder="e.g. 3:00 pm" autocomplete="off"><div class="err">Please enter a time.</div></div>
+    <div class="fld full"><label for="loc">Event location / address</label><input id="loc" autocomplete="street-address"><div class="err">Please enter the location.</div></div>
+    <div class="fld full" id="gFld"><span class="lbl">Number of adult guests <small>(minimum 15)</small></span>
+      <div class="step"><button type="button" data-s="adults" data-d="-1" aria-label="Fewer guests">−</button><input id="adults" type="number" inputmode="numeric" min="15" value="20" aria-label="Number of adult guests"><button type="button" data-s="adults" data-d="1" aria-label="More guests">+</button></div>
+      <div class="err">Our menus are for a minimum of 15 adult guests. For smaller groups, please call us on 0426 545 009.</div></div>
+    <div class="fld full"><label for="desc">Event description <small>(occasion, dietary needs, anything we should know)</small></label><textarea id="desc"></textarea></div>
+  </div>
+  <div class="opt" style="margin-top:20px">
+    <div><h3>Kids' meal <span class="pr" style="font-size:15px">$10 <small>per kid</small></span></h3><p>French fries, chicken nuggets, spring roll &amp; juice</p></div>
+    <div class="seg" data-t="kids"><button type="button" data-v="yes" aria-pressed="false">Yes</button><button type="button" data-v="no" aria-pressed="true">No</button></div>
+    <div id="kidRow" class="row" style="width:100%" hidden><span class="lbl" style="margin:0">Number of kids</span><div class="step"><button type="button" data-s="kids" data-d="-1" aria-label="Fewer kids">−</button><input id="kids" type="number" inputmode="numeric" min="1" value="5" aria-label="Number of kids"><button type="button" data-s="kids" data-d="1" aria-label="More kids">+</button></div></div>
+  </div>
+  <div class="opt">
+    <div><h3>Delivery <span class="pr" style="font-size:15px">$40</span></h3><p>Delivered right to your door</p></div>
+    <div class="seg" data-t="delivery"><button type="button" data-v="yes" aria-pressed="true">Yes</button><button type="button" data-v="no" aria-pressed="false">No, we'll pick up</button></div>
+  </div>
+  <div class="nextrow"><button type="button" class="btn back" data-prev>Back</button><button type="button" class="btn red" data-next>Next: your details</button></div>
+</div>
+
+<div class="card" data-step="3" hidden>
+  <h2>Your details</h2>
+  <p class="sub">Check your booking, then send it to us.</p>
+  <div class="review" id="review"></div>
+  <div class="grid">
+    <div class="fld"><label for="name">Full name</label><input id="name" autocomplete="name"><div class="err">Please enter your name.</div></div>
+    <div class="fld"><label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel" inputmode="tel"><div class="err">Please enter a phone number.</div></div>
+    <div class="fld full"><label for="email">Email <small>(optional)</small></label><input id="email" type="email" autocomplete="email"></div>
+  </div>
+  <div class="nextrow"><button type="button" class="btn back" data-prev>Back</button><button type="submit" class="btn red">Send booking request</button></div>
+  <p class="note">All prices exclude GST. Final price is confirmed by Nakha: Chhe.</p>
+</div>
+</form>
+</div></section>
+</main>
+
+<div id="done" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="box">
+  <h2 id="dT">Almost done</h2>
+  <p id="dP">Send these details to Nakha: Chhe on <b style="color:var(--ink)">0426 545 009</b> to complete your booking request.</p>
+  <pre id="sum"></pre>
+  <div class="dacts">
+    <a class="btn wa" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a>
+    <a class="btn red" id="sms">Send by SMS</a>
+    <button type="button" class="btn ghost" id="copy">Copy details</button>
+    <button type="button" class="btn ghost" id="close">Close</button>
+  </div>
+</div></div>
+
+<footer id="contact"><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <img src="logo.webp" alt="Nakha: Chhe – House of Festivals">
+      <p style="max-width:36ch;margin:14px 0 0">Home-style Nepali and Newari catering for every celebration across Canberra and Queanbeyan, trusted for more than 4 years.</p>
+    </div>
+    <div>
+      <h3>Contact us</h3>
+      <ul>
+        <li><a href="tel:0426545009">Call or text 0426 545 009</a></li>
+        <li><a href="https://wa.me/message/GQHAJ7O4FLVAJ1" target="_blank" rel="noopener">WhatsApp us</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=100089762465405" target="_blank" rel="noopener">Facebook page</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Pages</h3>
+      <ul><li><a href="index.html">Home</a></li><li><a href="index.html#menus">Menus</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="about.html">About us</a></li><li><a href="book.html">Book now</a></li><li><a href="faq.html">FAQ</a></li></ul>
+    </div>
+  </div>
+  <div class="copy"><span>© 2026 Nakha: Chhe – House of Festivals</span><span>All prices exclude GST</span></div>
+</div></footer>
+
+<script src="menus.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
