@@ -31,7 +31,7 @@ if(lazy.length){const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.
 
 /* home: compact menu cards -> booking page */
 const mc=$('mcards');
-if(mc)mc.innerHTML=MENUS.map(m=>`<a class="mc${m.custom?' cu':''}" href="book.html#${m.id}"><h3>${m.name.replace(' Menu','')}</h3><span class="pr">${m.from?`from $${m.from} <small>pp</small>`:'<small>Price on request</small>'}</span>${m.tiers?`<span class="lo">${lowTxt(m).trim()}</span>`:''}<span class="tag">${INFO[m.id].tag}${m.tiers?`<br><b class="drop">$${m.tiers[0][1]} pp for ${m.tiers[0][0]}–${m.tiers[1][0]-1} guests</b>`:''}</span><span class="go">${m.custom?'Build my menu →':'See dishes &amp; book →'}</span></a>`).join('');
+if(mc)mc.innerHTML=MENUS.map(m=>`<a class="mc${m.custom?' cu':''}" href="book.html#${m.id}"><h3>${m.name.replace(' Menu','')}</h3><span class="pr">${m.from?`from $${m.from} <small>pp</small>`:'<small>Price on request</small>'}</span>${m.tiers?`<span class="lo">${lowTxt(m).trim()}</span>`:''}<span class="tag">${INFO[m.id].tag}</span><span class="go">${m.custom?'Build my menu →':'See dishes &amp; book →'}</span></a>`).join('');
 
 /* reviews: show 6, then more */
 const rg=$('rgrid'),rm=$('rmore');
