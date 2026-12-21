@@ -67,7 +67,6 @@ if(f){
   function est(){const m=cur();if(!m||!m.tiers)return null;const n=num('adults'),pp=rateFor(m,n)+extraPP(),food=pp*n,kids=st.kids==='yes'?num('kids')*10:0,del=st.delivery==='yes'?40:0;return{n,pp,food,kids,del,total:food+kids+del}}
   function calc(){
     const m=cur(),n=num('adults');
-    document.querySelectorAll('.tiers [data-i]').forEach(el=>{const t=m&&m.tiers&&m.tiers[+el.dataset.i];el.classList.toggle('on',!!t&&rateFor(m,n)===t[1]&&n>=15)});
     const c=$('calc'),e=est();
     if(!e||e.n<15){c.hidden=true;return}
     c.hidden=false;

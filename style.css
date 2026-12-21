@@ -309,11 +309,9 @@ footer .copy{border-top:1px solid #2e2829;margin-top:36px;padding-top:20px;font-
 
 /* tier pricing + estimate */
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}
-.tiers div{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);transition:border-color .15s,background .15s}
+.tiers div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
 .tiers b{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:19px}
 .tiers span{font-size:13px;color:var(--soft)}
-.tiers div.on{border-color:var(--red);background:var(--redsoft)}
-.tiers div.on b{color:var(--red)}
 .calc{margin-top:14px;background:var(--bg);border-radius:14px;padding:14px 16px;font-size:15px}
 .calc div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
 .calc .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;font-weight:600}
