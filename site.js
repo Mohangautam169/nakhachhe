@@ -5,6 +5,8 @@ const PHONE='0426545009';
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tierTxt=(t,i)=>{const nx=t[i+1];return nx?`${t[i][0]}–${nx[0]-1} guests`:`${t[i][0]}+ guests`};
 const rateFor=(m,n)=>{if(!m.tiers)return m.from;let r=m.tiers[0][1];for(const [min,p] of m.tiers)if(n>=min)r=p;return r};
+const lowTxt=m=>m.tiers?` for ${m.tiers[m.tiers.length-1][0]}+ guests`:'';
+const tierBoxes=m=>m.tiers?`<div class="tiers" aria-label="Price per person">${m.tiers.map((t,i)=>`<div><b>$${t[1]}</b><span>${tierTxt(m.tiers,i)}</span></div>`).join('')}</div>`:'';
 const money=x=>'$'+x.toLocaleString('en-AU');
 const priceHTML=m=>m.from?`from $${m.from} <small>pp</small>`:'<small>Price on request</small>';
 
@@ -29,7 +31,7 @@ if(lazy.length){const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.
 
 /* home: compact menu cards -> booking page */
 const mc=$('mcards');
-if(mc)mc.innerHTML=MENUS.map(m=>`<a class="mc${m.custom?' cu':''}" href="book.html#${m.id}"><h3>${m.name.replace(' Menu','')}</h3><span class="pr">${m.from?`from $${m.from} <small>pp</small>`:'<small>Price on request</small>'}</span><span class="tag">${INFO[m.id].tag}${m.tiers?`<br><b class="drop">Cheaper for ${m.tiers[1][0]}+ guests</b>`:''}</span><span class="go">${m.custom?'Build my menu →':'See dishes &amp; book →'}</span></a>`).join('');
+if(mc)mc.innerHTML=MENUS.map(m=>`<a class="mc${m.custom?' cu':''}" href="book.html#${m.id}"><h3>${m.name.replace(' Menu','')}</h3><span class="pr">${m.from?`from $${m.from} <small>pp</small>`:'<small>Price on request</small>'}</span>${m.tiers?`<span class="lo">${lowTxt(m).trim()}</span>`:''}<span class="tag">${INFO[m.id].tag}${m.tiers?`<br><b class="drop">$${m.tiers[0][1]} pp for ${m.tiers[0][0]}–${m.tiers[1][0]-1} guests</b>`:''}</span><span class="go">${m.custom?'Build my menu →':'See dishes &amp; book →'}</span></a>`).join('');
 
 /* reviews: show 6, then more */
 const rg=$('rgrid'),rm=$('rmore');
@@ -41,7 +43,7 @@ if(f){
   const st={kids:'no',delivery:'yes',step:1};
   const cur=()=>MENUS.find(m=>m.id===$('menu').value);
   const num=id=>Math.max(0,parseInt($(id).value,10)||0);
-  $('menu').insertAdjacentHTML('beforeend',MENUS.map(m=>`<option value="${m.id}">${m.name}${m.from?` – from $${m.from} pp`:''}</option>`).join(''));
+  $('menu').insertAdjacentHTML('beforeend',MENUS.map(m=>`<option value="${m.id}">${m.name}${m.from?` – from $${m.from} pp${lowTxt(m)}`:''}</option>`).join(''));
 
   function render(){
     const m=cur(),d=$('detail');
@@ -55,7 +57,7 @@ if(f){
       $('custom').value=keep;$('custom').addEventListener('input',()=>$('cFld').classList.remove('bad'));
       return}
     let n=0;
-    d.innerHTML=`<div class="mhead"><h3>${m.name}</h3><span class="pr">from $${m.from} <small>per person${m.note?' · '+m.note:''}</small></span></div>`+(m.tiers?`<div class="tiers" aria-label="Price per person">${m.tiers.map((t,i)=>`<div data-i="${i}"><b>$${t[1]}</b><span>${tierTxt(m.tiers,i)}</span></div>`).join('')}</div>`:'')+
+    d.innerHTML=`<div class="mhead"><h3>${m.name}</h3><span class="pr">from $${m.from} <small>per person${lowTxt(m)||(m.note?' · '+m.note:'')}</small></span></div>`+
      m.courses.map(([c,items])=>`${m.courses.length>1?`<div class="course">${c}</div>`:'<div style="height:6px"></div>'}`+items.map(it=>{
        if(typeof it==='string')return `<div class="item"><div class="inc">${it} <i>Included</i></div></div>`;
        const k='c'+(n++);
@@ -72,13 +74,14 @@ if(f){
     c.hidden=false;
     c.innerHTML=`<div><span>${esc(m.name)}: ${e.n} guests × ${money(e.pp)}</span><b>${money(e.food)}</b></div>`+(e.kids?`<div><span>Kids' meals: ${num('kids')} × $10</span><b>${money(e.kids)}</b></div>`:'')+(e.del?`<div><span>Delivery</span><b>$40</b></div>`:'')+`<div class="tot"><span>Estimated total</span><b>${money(e.total)} <small>+ GST</small></b></div>`;
   }
-  $('menu').addEventListener('change',()=>{$('menuFld').classList.remove('bad');render();calc()});
+  const tb=()=>{const m=cur();$('tierBox').innerHTML=m&&m.tiers?`<p class="tierh">${esc(m.name)} price per person</p>`+tierBoxes(m):''};
+  $('menu').addEventListener('change',()=>{$('menuFld').classList.remove('bad');render();tb();calc()});
   $('detail').addEventListener('change',calc);
   ['adults','kids'].forEach(id=>$(id).addEventListener('input',calc));
   document.addEventListener('click',e=>{if(e.target.closest('[data-s],.seg button'))setTimeout(calc,0)});
   const pre=location.hash.slice(1);
   if(MENUS.some(m=>m.id===pre)){$('menu').value=pre;render()}
-  setTimeout(()=>calc&&calc(),0);
+  setTimeout(()=>{tb();calc()},0);
 
   document.querySelectorAll('.seg').forEach(s=>s.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;
@@ -113,7 +116,7 @@ if(f){
   function review(){
     const m=cur(),ds=dishes();
     $('review').innerHTML=`<h3>Your booking</h3><dl>
-      <dt>Menu</dt><dd>${esc(m.name)}${m.from?` (from $${m.from} pp)`:''}</dd>
+      <dt>Menu</dt><dd>${esc(m.name)}${m.from&&!m.tiers?` (from $${m.from} pp)`:''}</dd>
       <dt>Date</dt><dd>${esc(fmtDate())}, ${esc(v('time'))}</dd>
       <dt>Location</dt><dd>${esc(v('loc'))}</dd>
       <dt>Guests</dt><dd>${num('adults')} adults${st.kids==='yes'?` + ${num('kids')} kids' meals`:''}</dd>

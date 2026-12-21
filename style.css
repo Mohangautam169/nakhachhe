@@ -318,3 +318,7 @@ footer .copy{border-top:1px solid #2e2829;margin-top:36px;padding-top:20px;font-
 .calc .tot b{color:var(--red);font-family:"Plus Jakarta Sans",sans-serif;font-size:18px}
 .calc small{color:var(--soft);font-weight:500;font-size:12px}
 .mc .drop{color:var(--red);font-weight:600}
+
+.tierh{margin:0 0 -4px;font-weight:600;font-size:14px}
+#tierBox:empty{display:none}
+.mc .lo{font-size:13px;color:var(--soft);margin-top:-4px}
