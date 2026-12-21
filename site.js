@@ -69,10 +69,6 @@ if(f){
   function est(){const m=cur();if(!m||!m.tiers)return null;const n=num('adults'),pp=rateFor(m,n)+extraPP(),food=pp*n,kids=st.kids==='yes'?num('kids')*10:0,del=st.delivery==='yes'?40:0;return{n,pp,food,kids,del,total:food+kids+del}}
   function calc(){
     const m=cur(),n=num('adults');
-    const c=$('calc'),e=est();
-    if(!e||e.n<15){c.hidden=true;return}
-    c.hidden=false;
-    c.innerHTML=`<div><span>${esc(m.name)}: ${e.n} guests × ${money(e.pp)}</span><b>${money(e.food)}</b></div>`+(e.kids?`<div><span>Kids' meals: ${num('kids')} × $10</span><b>${money(e.kids)}</b></div>`:'')+(e.del?`<div><span>Delivery</span><b>$40</b></div>`:'')+`<div class="tot"><span>Estimated total</span><b>${money(e.total)} <small>+ GST</small></b></div>`;
   }
   const tb=()=>{const m=cur();$('tierBox').innerHTML=m&&m.tiers?`<p class="tierh">${esc(m.name)} price per person</p>`+tierBoxes(m):''};
   $('menu').addEventListener('change',()=>{$('menuFld').classList.remove('bad');render();tb();calc()});
@@ -120,7 +116,7 @@ if(f){
       <dt>Date</dt><dd>${esc(fmtDate())}, ${esc(v('time'))}</dd>
       <dt>Location</dt><dd>${esc(v('loc'))}</dd>
       <dt>Guests</dt><dd>${num('adults')} adults${st.kids==='yes'?` + ${num('kids')} kids' meals`:''}</dd>
-      <dt>Delivery</dt><dd>${st.delivery==='yes'?'Yes ($40)':'No, pick up'}</dd>${(e=>e?`<dt>Price</dt><dd>${money(e.pp)} per person</dd><dt>Estimate</dt><dd><b>${money(e.total)}</b> + GST</dd>`:'')(est())}</dl>
+      <dt>Delivery</dt><dd>${st.delivery==='yes'?'Yes ($40)':'No, pick up'}</dd>${(e=>e?`<dt>Price</dt><dd>${money(e.pp)} per person</dd>`:'')(est())}</dl>
       ${ds.length?`<ul>${ds.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
       <p style="margin:10px 0 0"><a href="#" data-goto="1">Change menu</a> · <a href="#" data-goto="2">Change event</a></p>`;
   }
