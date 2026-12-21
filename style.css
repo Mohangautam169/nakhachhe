@@ -306,3 +306,17 @@ footer .copy{border-top:1px solid #2e2829;margin-top:36px;padding-top:20px;font-
 
 #done .tick{width:56px;height:56px;border-radius:50%;background:#1f8f4e;display:grid;place-items:center;margin-bottom:14px}
 #done .tick svg{width:30px;height:30px}
+
+/* tier pricing + estimate */
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.tiers div{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);transition:border-color .15s,background .15s}
+.tiers b{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:19px}
+.tiers span{font-size:13px;color:var(--soft)}
+.tiers div.on{border-color:var(--red);background:var(--redsoft)}
+.tiers div.on b{color:var(--red)}
+.calc{margin-top:14px;background:var(--bg);border-radius:14px;padding:14px 16px;font-size:15px}
+.calc div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.calc .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;font-weight:600}
+.calc .tot b{color:var(--red);font-family:"Plus Jakarta Sans",sans-serif;font-size:18px}
+.calc small{color:var(--soft);font-weight:500;font-size:12px}
+.mc .drop{color:var(--red);font-weight:600}

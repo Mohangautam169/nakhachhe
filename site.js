@@ -3,6 +3,9 @@ const $=id=>document.getElementById(id);
 const MENUS=window.MENUS||[],INFO=window.MENU_INFO||{};
 const PHONE='0426545009';
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tierTxt=(t,i)=>{const nx=t[i+1];return nx?`${t[i][0]}–${nx[0]-1} guests`:`${t[i][0]}+ guests`};
+const rateFor=(m,n)=>{if(!m.tiers)return m.from;let r=m.tiers[0][1];for(const [min,p] of m.tiers)if(n>=min)r=p;return r};
+const money=x=>'$'+x.toLocaleString('en-AU');
 const priceHTML=m=>m.from?`from $${m.from} <small>pp</small>`:'<small>Price on request</small>';
 
 /* nav */
@@ -26,7 +29,7 @@ if(lazy.length){const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.
 
 /* home: compact menu cards -> booking page */
 const mc=$('mcards');
-if(mc)mc.innerHTML=MENUS.map(m=>`<a class="mc${m.custom?' cu':''}" href="book.html#${m.id}"><h3>${m.name.replace(' Menu','')}</h3><span class="pr">${m.from?`from $${m.from} <small>pp</small>`:'<small>Price on request</small>'}</span><span class="tag">${INFO[m.id].tag}</span><span class="go">${m.custom?'Build my menu →':'See dishes &amp; book →'}</span></a>`).join('');
+if(mc)mc.innerHTML=MENUS.map(m=>`<a class="mc${m.custom?' cu':''}" href="book.html#${m.id}"><h3>${m.name.replace(' Menu','')}</h3><span class="pr">${m.from?`from $${m.from} <small>pp</small>`:'<small>Price on request</small>'}</span><span class="tag">${INFO[m.id].tag}${m.tiers?`<br><b class="drop">Cheaper for ${m.tiers[1][0]}+ guests</b>`:''}</span><span class="go">${m.custom?'Build my menu →':'See dishes &amp; book →'}</span></a>`).join('');
 
 /* reviews: show 6, then more */
 const rg=$('rgrid'),rm=$('rmore');
@@ -52,7 +55,7 @@ if(f){
       $('custom').value=keep;$('custom').addEventListener('input',()=>$('cFld').classList.remove('bad'));
       return}
     let n=0;
-    d.innerHTML=`<div class="mhead"><h3>${m.name}</h3><span class="pr">from $${m.from} <small>per person${m.note?' · '+m.note:''}</small></span></div>`+
+    d.innerHTML=`<div class="mhead"><h3>${m.name}</h3><span class="pr">from $${m.from} <small>per person${m.note?' · '+m.note:''}</small></span></div>`+(m.tiers?`<div class="tiers" aria-label="Price per person">${m.tiers.map((t,i)=>`<div data-i="${i}"><b>$${t[1]}</b><span>${tierTxt(m.tiers,i)}</span></div>`).join('')}</div>`:'')+
      m.courses.map(([c,items])=>`${m.courses.length>1?`<div class="course">${c}</div>`:'<div style="height:6px"></div>'}`+items.map(it=>{
        if(typeof it==='string')return `<div class="item"><div class="inc">${it} <i>Included</i></div></div>`;
        const k='c'+(n++);
@@ -60,9 +63,23 @@ if(f){
      }).join('')).join('')+(m.extras?`<p class="hint" style="margin:14px 0 0">${m.extras}</p>`:'');
     d.querySelectorAll('.item[data-k]').forEach(el=>el.addEventListener('change',()=>el.classList.remove('bad')));
   }
-  $('menu').addEventListener('change',()=>{$('menuFld').classList.remove('bad');render()});
+  const extraPP=()=>{let x=0;document.querySelectorAll('#detail .item input:checked').forEach(r=>{const k=/\+\$(\d+) pp/.exec(r.value);if(k)x+=+k[1]});return x};
+  function est(){const m=cur();if(!m||!m.tiers)return null;const n=num('adults'),pp=rateFor(m,n)+extraPP(),food=pp*n,kids=st.kids==='yes'?num('kids')*10:0,del=st.delivery==='yes'?40:0;return{n,pp,food,kids,del,total:food+kids+del}}
+  function calc(){
+    const m=cur(),n=num('adults');
+    document.querySelectorAll('.tiers [data-i]').forEach(el=>{const t=m&&m.tiers&&m.tiers[+el.dataset.i];el.classList.toggle('on',!!t&&rateFor(m,n)===t[1]&&n>=15)});
+    const c=$('calc'),e=est();
+    if(!e||e.n<15){c.hidden=true;return}
+    c.hidden=false;
+    c.innerHTML=`<div><span>${esc(m.name)}: ${e.n} guests × ${money(e.pp)}</span><b>${money(e.food)}</b></div>`+(e.kids?`<div><span>Kids' meals: ${num('kids')} × $10</span><b>${money(e.kids)}</b></div>`:'')+(e.del?`<div><span>Delivery</span><b>$40</b></div>`:'')+`<div class="tot"><span>Estimated total</span><b>${money(e.total)} <small>+ GST</small></b></div>`;
+  }
+  $('menu').addEventListener('change',()=>{$('menuFld').classList.remove('bad');render();calc()});
+  $('detail').addEventListener('change',calc);
+  ['adults','kids'].forEach(id=>$(id).addEventListener('input',calc));
+  document.addEventListener('click',e=>{if(e.target.closest('[data-s],.seg button'))setTimeout(calc,0)});
   const pre=location.hash.slice(1);
   if(MENUS.some(m=>m.id===pre)){$('menu').value=pre;render()}
+  setTimeout(()=>calc&&calc(),0);
 
   document.querySelectorAll('.seg').forEach(s=>s.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;
@@ -101,7 +118,7 @@ if(f){
       <dt>Date</dt><dd>${esc(fmtDate())}, ${esc(v('time'))}</dd>
       <dt>Location</dt><dd>${esc(v('loc'))}</dd>
       <dt>Guests</dt><dd>${num('adults')} adults${st.kids==='yes'?` + ${num('kids')} kids' meals`:''}</dd>
-      <dt>Delivery</dt><dd>${st.delivery==='yes'?'Yes ($40)':'No, pick up'}</dd></dl>
+      <dt>Delivery</dt><dd>${st.delivery==='yes'?'Yes ($40)':'No, pick up'}</dd>${(e=>e?`<dt>Price</dt><dd>${money(e.pp)} per person</dd><dt>Estimate</dt><dd><b>${money(e.total)}</b> + GST</dd>`:'')(est())}</dl>
       ${ds.length?`<ul>${ds.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
       <p style="margin:10px 0 0"><a href="#" data-goto="1">Change menu</a> · <a href="#" data-goto="2">Change event</a></p>`;
   }
@@ -130,6 +147,7 @@ if(f){
     L.push('Adult guests: '+num('adults'),'','Menu: '+m.name+(m.custom?' (my own menu, please send me a price)':''));
     dishes().forEach(c=>L.push('• '+c));
     L.push('',"Kids' meals: "+(st.kids==='yes'?num('kids'):'No'),'Delivery: '+(st.delivery==='yes'?'Yes':'No – pick up'));
+    const E=est();if(E)L.push('','Price: '+money(E.pp)+' per person','Estimated total: '+money(E.total)+' + GST');
     text=L.join('\n');
     $('sum').textContent=text;
     $('wa').href='https://wa.me/61426545009?text='+encodeURIComponent(text);
@@ -142,6 +160,7 @@ if(f){
       name:v('name'),phone:v('phone'),'event date':fmtDate(),'event time':v('time'),location:v('loc'),'adult guests':String(num('adults')),menu:m.name,
       dishes:dishes().join('\n')||'—','kids meals':st.kids==='yes'?String(num('kids')):'No',delivery:st.delivery==='yes'?'Yes ($40)':'No – pick up',
       'event description':v('desc')||'—',botcheck:''};
+    if(E){payload['price per person']=money(E.pp);payload['estimated total']=money(E.total)+' + GST'}
     if(v('email'))payload.email=v('email');
     const ctl=new AbortController();setTimeout(()=>ctl.abort(),10000);
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload),signal:ctl.signal})

@@ -7,7 +7,7 @@ window.MENUS=[
    ['Curry',['Goat Curry','Chicken Curry','Butter Chicken']],
    ['Vegetable',['Cauli Tarkari','Matar Paneer','Palak Paneer']],
    ['Chutney / Achar',['Tomato Chutney','Mix Achar','Tomato Achar with Tofu','Tomato Achar with Masaura']]]]]},
- {id:'medium',name:'Medium Menu',from:28,note:'For 15+ guests',courses:[
+ {id:'medium',name:'Medium Menu',from:26,note:'For 15+ guests',tiers:[[15,28],[20,27],[25,26]],courses:[
   ['Entree',[
    ['Furandana',['Plain','Spicy']],
    ['Achar',['Mix Achar','Piro Sandheko Aalu']],
@@ -18,7 +18,7 @@ window.MENUS=[
    ['Dal / Vegetable',['Rajma','Dal Makhani','Cauli Aalu']],
    ['Curry',['Goat Curry','Chicken Curry']],
    ['Tomato Achar',['with Tofu','with Masaura']]]]]},
- {id:'large',name:'Large Menu',from:35,courses:[
+ {id:'large',name:'Large Menu',from:35,note:'For 15+ guests',tiers:[[15,37],[20,36],[25,35]],courses:[
   ['Entree',[
    ['Snack',['Furandana','Chiura','Puff Rice']],
    ['Achar',['Mix Achar','Grated Mula Achar','Piro Sandheko Aalu']],
@@ -57,8 +57,8 @@ window.MENUS=[
 ];
 window.MENU_INFO={
  small:{tag:'Great value mains',blurb:['Rice, dal and a curry','Vegetable dish and achar','Papad']},
- medium:{tag:'Entrees + mains',blurb:['4 entrees: furandana, achar, sadheko, chicken','4 mains: rice, dal, curry, tomato achar','For 15+ guests']},
- large:{tag:'Our full feast',blurb:['6 entrees incl. prawn and a special of your choice','6 mains with goat, chicken or butter chicken','Dessert included']},
+ medium:{tag:'Entrees + mains',blurb:['4 entrees: furandana, achar, sadheko, chicken','4 mains: rice, dal, curry, tomato achar','$28 pp, dropping to $26 pp for 25+ guests']},
+ large:{tag:'Our full feast',blurb:['6 entrees incl. prawn and a special of your choice','6 mains with goat, chicken or butter chicken','Dessert included · $37 pp, dropping to $35 pp for 25+ guests']},
  newari:{tag:'Traditional Newari',blurb:['Baji, bara, bhatmas, anda, bodi','Choila or dyakula, piro aalu, aloo tama','Dessert included']},
  sitan:{tag:'Snacks for gatherings',blurb:['Chiura or furandana, badam sadeko','Bhutan fry, pangra fry or chicken roast','Choila or chilli, piro sadeko aalu']},
  puja:{tag:'For pujas and ceremonies',blurb:['Samosa or puri','Kheer or sooji halwa','Chana or aalu kerau, aalu cauli or matar paneer']},
