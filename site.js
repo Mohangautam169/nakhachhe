@@ -47,7 +47,7 @@ if(f){
       const keep=$('custom')?$('custom').value:'';
       d.innerHTML=`<div class="cgrid">
         <div class="fld" id="cFld"><label for="custom">Tell us what you'd like</label><textarea id="custom" rows="9" placeholder="Write the dishes you'd like for each course…"></textarea><div class="err">Please tell us what you'd like on your menu.</div></div>
-        <aside class="ex"><h4>Example</h4><p><b>Entree:</b> Chicken chilly, samosa chat, bhatmas sadheko</p><p><b>Main:</b> Pulao, dal makhani, goat curry, aalu cauli</p><p><b>Dessert:</b> Rasmalai or kheer</p><p class="hint" style="margin-top:10px">Mention any dietary needs too, like vegetarian or mild spice.</p></aside>
+        <aside class="ex"><h4>Example</h4><p><b>Entree:</b> Chicken chilly, samosa chat, badam sadheko</p><p><b>Main:</b> Pulao, dal makhani, goat curry, aalu cauli</p><p><b>Dessert:</b> Rasmalai or kheer</p><p class="hint" style="margin-top:10px">Mention any dietary needs too, like vegetarian or mild spice.</p></aside>
       </div><p class="hint" style="margin:12px 0 0">We'll get back to you with a price. Prefer to talk? Call <a href="tel:${PHONE}">0426 545 009</a>.</p>`;
       $('custom').value=keep;$('custom').addEventListener('input',()=>$('cFld').classList.remove('bad'));
       return}

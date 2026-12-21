@@ -7,11 +7,11 @@ window.MENUS=[
    ['Curry',['Goat Curry','Chicken Curry','Butter Chicken']],
    ['Vegetable',['Cauli Tarkari','Matar Paneer','Palak Paneer']],
    ['Chutney / Achar',['Tomato Chutney','Mix Achar','Tomato Achar with Tofu','Tomato Achar with Masaura']]]]]},
- {id:'medium',name:'Medium Menu',from:26,note:'For 15+ guests',courses:[
+ {id:'medium',name:'Medium Menu',from:28,note:'For 15+ guests',courses:[
   ['Entree',[
    ['Furandana',['Plain','Spicy']],
    ['Achar',['Mix Achar','Piro Sandheko Aalu']],
-   ['Sadheko',['Badam Sadheko','Bhatmas Sadheko','Masaura Sadheko']],
+   ['Sadheko',['Badam Sadheko','Masaura Sadheko']],
    ['Chicken',['Chicken Chilly','Chicken Chhoila']]]],
   ['Mains',[
    ['Rice',['Pulao','Plain Rice']],
@@ -57,7 +57,7 @@ window.MENUS=[
 ];
 window.MENU_INFO={
  small:{tag:'Great value mains',blurb:['Rice, dal and a curry','Vegetable dish and achar','Papad']},
- medium:{tag:'Entrees + mains',blurb:['4 entrees: furandana, achar, sadheko, chicken','4 mains: rice, dal, curry, tomato achar','Cheaper per person for 20+ and 25+ guests']},
+ medium:{tag:'Entrees + mains',blurb:['4 entrees: furandana, achar, sadheko, chicken','4 mains: rice, dal, curry, tomato achar','For 15+ guests']},
  large:{tag:'Our full feast',blurb:['6 entrees incl. prawn and a special of your choice','6 mains with goat, chicken or butter chicken','Dessert included']},
  newari:{tag:'Traditional Newari',blurb:['Baji, bara, bhatmas, anda, bodi','Choila or dyakula, piro aalu, aloo tama','Dessert included']},
  sitan:{tag:'Snacks for gatherings',blurb:['Chiura or furandana, badam sadeko','Bhutan fry, pangra fry or chicken roast','Choila or chilli, piro sadeko aalu']},
