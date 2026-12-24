@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Opening Messages… – Nakha: Chhe</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1b1718;color:#fff;font:17px/1.5 Inter,system-ui,sans-serif;text-align:center;padding:24px}
+a{display:inline-block;margin-top:18px;padding:14px 26px;border-radius:12px;background:#c8102e;color:#fff;font-weight:700;text-decoration:none}
+p{color:#cfc6c6;max-width:32ch;margin:10px auto 0}
+</style>
+</head>
+<body>
+<main>
+  <h1 style="font-size:22px;margin:0">Opening your Messages app…</h1>
+  <p id="msg">If nothing happens, tap the button below.</p>
+  <a id="go" href="#">Open Messages</a>
+</main>
+<script>
+/* Used by the booking emails: sms.html?to=61452000000&body=...  Opens the phone's text app with the message filled in. */
+{
+  const q = new URLSearchParams(location.search);
+  const to = (q.get('to') || '').replace(/[^0-9]/g, '');
+  const body = (q.get('body') || '').slice(0, 1500);
+  const go = document.getElementById('go');
+  if (to.length < 8 || to.length > 15) {
+    document.getElementById('msg').textContent = 'This link is missing a phone number.';
+    go.hidden = true;
+  } else {
+    const ios = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document;
+    const href = 'sms:+' + to + (body ? (ios ? '&body=' : '?body=') + encodeURIComponent(body) : '');
+    go.href = href;
+    location.href = href;
+  }
+}
+</script>
+</body>
+</html>
